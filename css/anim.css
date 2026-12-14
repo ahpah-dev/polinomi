@@ -1,0 +1,69 @@
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.5}100%{transform:scale(1.35);opacity:0}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fadeUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-38deg)}50%{transform:rotate(-8deg)}75%{transform:rotate(-38deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(4px) scale(1.05,.94)}50%{transform:translateY(-26px) scale(.97,1.04)}80%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes armsUp{0%,100%{transform:rotate(155deg)}50%{transform:rotate(125deg)}}
+@keyframes armsUpR{0%,100%{transform:rotate(-155deg)}50%{transform:rotate(-125deg)}}
+@keyframes sparkle{0%,100%{transform:scale(.4) rotate(0);opacity:0}50%{transform:scale(1.2) rotate(40deg);opacity:1}}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(40px);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes capw{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}
+@keyframes ground{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.88)}}
+
+.mascot{display:block;position:relative}
+.poli-svg{display:block;width:100%;height:auto;overflow:visible}
+.poli-svg *{transform-box:fill-box}
+.mascot .p-body-all{animation:floaty 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.mascot .p-shadow{animation:ground 3.2s ease-in-out infinite;transform-origin:center}
+.mascot .p-eye{animation:blink 4.6s infinite;transform-origin:50% 50%}
+.mascot .p-eye-r{animation-delay:.03s}
+.mascot .p-cap{animation:capw 4s ease-in-out infinite;transform-origin:50% 100%}
+.mascot .p-arm{transform-box:view-box}
+.mascot .p-arm-l{transform-origin:46px 128px;animation:sway 3.2s ease-in-out infinite}
+.mascot .p-arm-r{transform-origin:154px 128px;animation:sway 3.2s ease-in-out infinite reverse}
+.mascot .mo,.mascot .p-fx,.mascot .p-brows{display:none}
+.mascot .p-pupil{transition:transform .3s}
+
+.mood-idle .mo-idle,.mascot:not([class*="mood-"]) .mo-idle{display:block}
+.mood-wave .mo-open{display:block}
+.mood-wave .p-arm-r{animation:wave .9s ease-in-out infinite}
+.mood-happy .mo-open{display:block}
+.mood-happy .p-body-all{animation:floaty 1.6s ease-in-out infinite}
+.mood-cheer .mo-open{display:block}
+.mood-cheer .p-body-all{animation:hop .8s ease-in-out infinite}
+.mood-cheer .p-arm-l{animation:armsUp .5s ease-in-out infinite}
+.mood-cheer .p-arm-r{animation:armsUpR .5s ease-in-out infinite}
+.mood-cheer .p-fx-spark{display:block}.mood-cheer .p-fx-spark path{animation:sparkle 1s ease-in-out infinite}
+.mood-cheer .p-fx-spark path:nth-child(2){animation-delay:.3s}.mood-cheer .p-fx-spark path:nth-child(3){animation-delay:.6s}
+.mood-cheer .p-cap{animation:hop .8s ease-in-out infinite .05s}
+.mood-sad .mo-sad{display:block}
+.mood-sad .p-brows{display:block;transform-origin:center}
+.mood-sad .p-brows path:first-child{transform:rotate(-14deg);transform-origin:center}.mood-sad .p-brows path:last-child{transform:rotate(14deg);transform-origin:center}
+.mood-sad .p-body-all{animation:none}
+.mood-sad .p-arm{animation:none}
+.mood-sad .p-fx-drop{display:block}.mood-sad .p-fx-drop path{animation:drip 1.4s ease-in infinite}
+.mood-sad .p-pupil{transform:translateY(3px)}
+.mood-think .mo-o{display:block}
+.mood-think .p-pupil{transform:translate(5px,-6px)}
+.mood-think .p-fx-think{display:block}.mood-think .p-fx-think{animation:floaty 2s ease-in-out infinite}
+.mood-think .p-brows{display:block}.mood-think .p-brows path:first-child{transform:translateY(-5px) rotate(-8deg);transform-origin:center}
+
+/* ситне „анимације живота“ */
+.mascot.small{width:46px}
+.fadeUp{animation:fadeUp .4s both}
+.slideIn{animation:slideIn .35s both}
+.pop{animation:pop .35s both}
+.node.cur{animation:floaty 2.4s ease-in-out infinite}
+.pcard,.card{animation:fadeUp .4s both}
+.grid>*:nth-child(2){animation-delay:.05s}.grid>*:nth-child(3){animation-delay:.1s}.grid>*:nth-child(4){animation-delay:.15s}
+.node-wrap{animation:fadeUp .5s both}
+.xp-float{position:fixed;font-weight:900;color:var(--yellow-d);font-size:22px;pointer-events:none;z-index:300;animation:xpf 1s ease-out forwards}
+@keyframes xpf{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1;transform:translateY(-10px) scale(1.1)}100%{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
