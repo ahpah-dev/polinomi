@@ -90,3 +90,10 @@
 .rbox.a{border-color:var(--green)}.rbox.a .t{background:var(--green)}.rbox.a .v{color:var(--green-d)}
 .rbox.h{border-color:var(--red)}.rbox.h .t{background:var(--red)}.rbox.h .v{color:var(--red-d)}
 .timer{font-size:14px;color:var(--ink2)}
+.ldiv{font-family:'Consolas','Courier New',monospace;font-size:15px;line-height:1.55;background:#fffdf3;border:2px dashed #ffd966;border-radius:14px;padding:12px 14px;margin:10px 0;overflow-x:auto;color:#3c3c3c;font-weight:700}
+.ldiv span{display:inline-block;white-space:pre;border-radius:6px;padding:0 3px;transition:background .3s}
+.ldiv .hl{background:#ffe9a3;animation:pop .45s}
+.steps{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.steps div{background:#f4f9ff;border:2px solid #cde8ff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.steps b{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+@media(max-width:520px){.ldiv{font-size:12.5px;padding:10px}}
